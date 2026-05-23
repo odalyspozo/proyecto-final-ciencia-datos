@@ -1,6 +1,6 @@
 # =========================================================
 # PROYECTO FINAL - CIENCIA DE DATOS
-# DESARROLLADO POR ODALYS POZO ORBE
+# ODALYS POZO ORBE
 # =========================================================
 
 # =========================================================
@@ -14,11 +14,19 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 from sklearn.model_selection import train_test_split
+
 from sklearn.ensemble import RandomForestRegressor
+
+from sklearn.linear_model import LinearRegression
+
 from sklearn.metrics import (
+
     mean_absolute_error,
+
     mean_squared_error,
+
     r2_score
+
 )
 
 # =========================================================
@@ -175,8 +183,8 @@ button[data-baseweb="tab"] {
 def load_data():
 
     df = pd.read_csv(
-    'dataset/df_sample.csv'
-)
+        'dataset/df_sample.csv'
+    )
 
     return df
 
@@ -205,7 +213,9 @@ df = df.dropna(
 # =========================================================
 
 df['anio'] = df['fecha'].dt.year
+
 df['mes'] = df['fecha'].dt.month
+
 df['dia'] = df['fecha'].dt.day
 
 # =========================================================
@@ -245,19 +255,10 @@ df = df.dropna(subset=numeric_cols)
 # =========================================================
 
 df = df[df['subtotal'] > 0]
+
 df = df[df['cantidad_total'] > 0]
+
 df = df[df['precio_ven'] > 0]
-
-# =========================================================
-# OPTIMIZACIÓN
-# =========================================================
-
-if len(df) > 100000:
-
-    df = df.sample(
-        100000,
-        random_state=42
-    )
 
 # =========================================================
 # HEADER
@@ -282,7 +283,7 @@ margin-bottom:50px;
 color:#CBD5E1;
 '>
 
-Sistema Ejecutivo de Analytics, Forecasting y Machine Learning
+Analytics, Forecasting y Machine Learning
 
 </div>
 
@@ -351,8 +352,11 @@ if categoria != "Todas":
 # =========================================================
 
 ventas = filtered_df['subtotal'].sum()
+
 promedio = filtered_df['subtotal'].mean()
+
 productos = filtered_df['codigo_producto'].nunique()
+
 provincias = filtered_df['provincia'].nunique()
 
 k1,k2,k3,k4 = st.columns(4)
@@ -389,9 +393,11 @@ with k4:
 # TABS
 # =========================================================
 
-tab1,tab2,tab3,tab4,tab5,tab6,tab7 = st.tabs([
+tab1,tab2,tab3,tab4,tab5,tab6,tab7,tab8 = st.tabs([
 
     "Introducción",
+
+    "Metodología",
 
     "Comprensión Datos",
 
@@ -421,20 +427,14 @@ with tab1:
     metodologías modernas de Ciencia de Datos
     para analizar información comercial y
     desarrollar modelos predictivos orientados
-    al forecasting de ventas.
-
-    Durante el desarrollo se implementaron:
-
-    - Exploratory Data Analysis
-    - Data Cleaning
-    - Feature Engineering
-    - Machine Learning
-    - Forecasting
-    - Business Intelligence
+    a la predicción de demanda de productos
+    médicos en farmacias.
 
     El objetivo principal consiste en transformar
     información histórica en conocimiento
-    estratégico para soporte en toma de decisiones.
+    estratégico para soporte en toma de decisiones
+    relacionadas con inventario, abastecimiento
+    y planificación operativa.
 
     """)
 
@@ -442,18 +442,100 @@ with tab1:
 
     Interpretación Técnica:
 
-    La aplicación de técnicas modernas de Ciencia
-    de Datos permite detectar tendencias,
-    correlaciones y patrones relevantes dentro
-    del comportamiento comercial.
+    La implementación de técnicas modernas
+    de Ciencia de Datos permite identificar
+    tendencias, correlaciones y patrones
+    relevantes dentro del comportamiento
+    comercial y financiero.
 
     """)
 
 # =========================================================
-# TAB 2
+# TAB 2 - METODOLOGÍA
 # =========================================================
 
 with tab2:
+
+    st.header("Metodología del Proyecto")
+
+    st.markdown("""
+
+    El desarrollo del proyecto siguió
+    una metodología estructurada orientada
+    al análisis predictivo y forecasting
+    de demanda farmacéutica.
+
+    """)
+
+    metodologia_df = pd.DataFrame({
+
+        'Fase': [
+
+            'Comprensión del Problema',
+
+            'Recolección de Datos',
+
+            'Limpieza y Preprocesamiento',
+
+            'Análisis Exploratorio',
+
+            'Feature Engineering',
+
+            'Machine Learning',
+
+            'Forecasting',
+
+            'Conclusiones'
+
+        ],
+
+        'Objetivo': [
+
+            'Entender la problemática de demanda.',
+
+            'Analizar la información disponible.',
+
+            'Corregir inconsistencias y nulos.',
+
+            'Detectar patrones y tendencias.',
+
+            'Crear variables útiles.',
+
+            'Entrenar modelos predictivos.',
+
+            'Proyectar demanda futura.',
+
+            'Generar insights estratégicos.'
+
+        ]
+
+    })
+
+    st.dataframe(
+
+        metodologia_df,
+
+        width='stretch'
+
+    )
+
+    st.info("""
+
+    Interpretación Técnica:
+
+    La metodología aplicada permitió desarrollar
+    una solución analítica integral utilizando
+    técnicas modernas de Ciencia de Datos,
+    análisis exploratorio, forecasting
+    y Machine Learning.
+
+    """)
+
+# =========================================================
+# TAB 3
+# =========================================================
+
+with tab3:
 
     st.header("Comprensión y Exploración de Datos")
 
@@ -465,12 +547,12 @@ with tab2:
 
     Interpretación Técnica:
 
-    El dataset contiene registros relacionados
-    con ventas, productos, precios, categorías
-    y provincias.
+    El dataset contiene información relacionada
+    con ventas, productos, categorías,
+    laboratorios y provincias.
 
-    La dimensión del dataset permite desarrollar
-    modelos predictivos robustos.
+    La dimensión del dataset permite
+    desarrollar modelos predictivos robustos.
 
     """)
 
@@ -509,18 +591,14 @@ with tab2:
     - categóricas
     - temporales
 
-    Las variables numéricas permiten desarrollar:
+    Estas variables permiten implementar:
 
     - análisis estadístico
-    - correlaciones
     - forecasting
     - machine learning
+    - correlaciones
 
     """)
-
-    # =====================================================
-    # DATASET
-    # =====================================================
 
     st.subheader("Vista General del Dataset")
 
@@ -537,15 +615,16 @@ with tab2:
     Interpretación Técnica:
 
     La exploración preliminar permite validar
-    consistencia e integridad de los datos.
+    integridad y consistencia de los datos
+    antes del modelado predictivo.
 
     """)
 
 # =========================================================
-# TAB 3 - EDA
+# TAB 4 - EDA
 # =========================================================
 
-with tab3:
+with tab4:
 
     st.header("Análisis Exploratorio de Datos")
 
@@ -607,8 +686,8 @@ with tab3:
     Interpretación Técnica:
 
     El gráfico donut permite identificar
-    las categorías con mayor participación
-    dentro del comportamiento comercial.
+    categorías con mayor participación
+    comercial dentro del negocio.
 
     """)
 
@@ -673,8 +752,9 @@ with tab3:
 
     Interpretación Técnica:
 
-    El treemap permite visualizar la distribución
-    comercial por provincias y categorías.
+    El treemap permite visualizar
+    segmentos comerciales con mayor
+    impacto financiero.
 
     """)
 
@@ -872,16 +952,60 @@ with tab3:
 
     Interpretación Técnica:
 
-    El heatmap permite identificar relaciones
-    entre variables financieras y comerciales.
+    El heatmap permite identificar
+    correlaciones entre variables
+    financieras y comerciales.
+
+    """)
+
+    # =====================================================
+    # OUTLIERS
+    # =====================================================
+
+    st.subheader(
+        "Detección de Outliers"
+    )
+
+    fig_box = px.box(
+
+        filtered_df,
+
+        y='subtotal',
+
+        template='plotly_dark',
+
+        color_discrete_sequence=['#00F5FF']
+
+    )
+
+    fig_box.update_layout(
+        height=700
+    )
+
+    st.plotly_chart(
+        fig_box,
+        width='stretch'
+    )
+
+    st.info("""
+
+    Interpretación Técnica:
+
+    El boxplot permite identificar
+    valores atípicos dentro del
+    comportamiento de ventas.
+
+    Los outliers pueden estar
+    relacionados con compras masivas
+    o productos de alto costo financiero.
 
     """)
 
 # =========================================================
-# TAB 4 - LIMPIEZA
+# TAB 5 - LIMPIEZA
 # =========================================================
 
-with tab4:
+with tab5:
 
     st.header("Limpieza y Calidad de Datos")
 
@@ -917,15 +1041,16 @@ with tab4:
     - validación de fechas
     - eliminación de duplicados
     - tratamiento de nulos
-    - limpieza de valores negativos
+    - limpieza de negativos
+    - transformación de variables
 
     """)
 
 # =========================================================
-# TAB 5 - MACHINE LEARNING
+# TAB 6 - MACHINE LEARNING
 # =========================================================
 
-with tab5:
+with tab6:
 
     st.header("Machine Learning")
 
@@ -960,10 +1085,10 @@ with tab5:
     )
 
     # =====================================================
-    # MODELO
+    # RANDOM FOREST
     # =====================================================
 
-    model = RandomForestRegressor(
+    rf_model = RandomForestRegressor(
 
         n_estimators=50,
 
@@ -973,72 +1098,198 @@ with tab5:
 
     )
 
-    model.fit(
+    rf_model.fit(
         X_train,
         y_train
     )
 
-    y_pred = model.predict(
+    rf_pred = rf_model.predict(
         X_test
     )
 
     # =====================================================
-    # MÉTRICAS
+    # LINEAR REGRESSION
     # =====================================================
 
-    mae = mean_absolute_error(
-        y_test,
-        y_pred
+    lr_model = LinearRegression()
+
+    lr_model.fit(
+        X_train,
+        y_train
     )
 
-    mse = mean_squared_error(
-        y_test,
-        y_pred
-    )
-
-    rmse = np.sqrt(mse)
-
-    r2 = r2_score(
-        y_test,
-        y_pred
+    lr_pred = lr_model.predict(
+        X_test
     )
 
     # =====================================================
-    # KPIS ML
+    # MÉTRICAS RF
     # =====================================================
 
-    m1,m2,m3 = st.columns(3)
+    rf_mae = mean_absolute_error(
+        y_test,
+        rf_pred
+    )
 
-    with m1:
+    rf_rmse = np.sqrt(
 
-        st.metric(
-            "MAE",
-            f"{mae:,.2f}"
+        mean_squared_error(
+            y_test,
+            rf_pred
         )
 
-    with m2:
+    )
 
-        st.metric(
-            "RMSE",
-            f"{rmse:,.2f}"
-        )
-
-    with m3:
-
-        st.metric(
-            "R²",
-            f"{r2:.4f}"
-        )
+    rf_r2 = r2_score(
+        y_test,
+        rf_pred
+    )
 
     # =====================================================
-    # IMPORTANCIA VARIABLES
+    # MÉTRICAS LR
+    # =====================================================
+
+    lr_mae = mean_absolute_error(
+        y_test,
+        lr_pred
+    )
+
+    lr_rmse = np.sqrt(
+
+        mean_squared_error(
+            y_test,
+            lr_pred
+        )
+
+    )
+
+    lr_r2 = r2_score(
+        y_test,
+        lr_pred
+    )
+
+    # =====================================================
+    # COMPARACIÓN
+    # =====================================================
+
+    comparison_df = pd.DataFrame({
+
+        'Modelo': [
+
+            'Linear Regression',
+
+            'Random Forest'
+
+        ],
+
+        'MAE': [
+
+            lr_mae,
+
+            rf_mae
+
+        ],
+
+        'RMSE': [
+
+            lr_rmse,
+
+            rf_rmse
+
+        ],
+
+        'R2': [
+
+            lr_r2,
+
+            rf_r2
+
+        ]
+
+    })
+
+    st.dataframe(
+
+        comparison_df,
+
+        width='stretch'
+
+    )
+
+    st.info("""
+
+    Interpretación Técnica:
+
+    Se compararon diferentes algoritmos
+    de Machine Learning para evaluar
+    capacidad predictiva.
+
+    Random Forest presentó mejor desempeño
+    debido a su capacidad para modelar
+    relaciones no lineales.
+
+    """)
+
+    # =====================================================
+    # REAL VS PREDICCIÓN
+    # =====================================================
+
+    real_pred_df = pd.DataFrame({
+
+        'Real': y_test.values[:300],
+
+        'Predicción': rf_pred[:300]
+
+    })
+
+    fig_real = px.scatter(
+
+        real_pred_df,
+
+        x='Real',
+
+        y='Predicción',
+
+        template='plotly_dark',
+
+        color='Predicción',
+
+        color_continuous_scale='Turbo'
+
+    )
+
+    fig_real.update_layout(
+        height=750
+    )
+
+    st.plotly_chart(
+        fig_real,
+        width='stretch'
+    )
+
+    st.info("""
+
+    Interpretación Técnica:
+
+    El gráfico compara valores reales
+    contra predicciones generadas
+    por Random Forest.
+
+    Mientras más cercanos estén
+    los puntos, mayor precisión
+    presenta el modelo.
+
+    """)
+
+    # =====================================================
+    # FEATURE IMPORTANCE
     # =====================================================
 
     importance_df = pd.DataFrame({
 
         'Variable': X.columns,
 
-        'Importancia': model.feature_importances_
+        'Importancia': rf_model.feature_importances_
 
     })
 
@@ -1062,7 +1313,7 @@ with tab5:
 
         height=700,
 
-        title='Importancia de Variables del Modelo'
+        title='Importancia de Variables'
 
     )
 
@@ -1071,26 +1322,11 @@ with tab5:
         width='stretch'
     )
 
-    st.info("""
-
-    Interpretación Técnica:
-
-    El modelo Random Forest presentó
-    métricas estables para forecasting.
-
-    El indicador R² representa la capacidad
-    explicativa del modelo.
-
-    MAE y RMSE permiten medir
-    el nivel de error predictivo.
-
-    """)
-
 # =========================================================
-# TAB 6 - FORECASTING
+# TAB 7 - FORECASTING
 # =========================================================
 
-with tab6:
+with tab7:
 
     st.header("Forecasting de Ventas")
 
@@ -1145,7 +1381,8 @@ with tab6:
     Interpretación Técnica:
 
     El análisis temporal evidencia
-    tendencias y patrones estacionales.
+    tendencias y patrones estacionales
+    dentro del comportamiento comercial.
 
     """)
 
@@ -1185,10 +1422,10 @@ with tab6:
     )
 
 # =========================================================
-# TAB 7 - INSIGHTS
+# TAB 8 - INSIGHTS
 # =========================================================
 
-with tab7:
+with tab8:
 
     st.header("Insights y Conclusiones")
 
@@ -1205,11 +1442,19 @@ with tab7:
     - Provincias Analizadas:
     {provincias}
 
-    - El modelo predictivo mostró
-      estabilidad adecuada.
+    - El modelo Random Forest presentó
+      mejor capacidad predictiva.
 
     - Se identificaron patrones
       comerciales relevantes.
+
+    - Las variables financieras
+      mostraron alta correlación
+      con comportamiento de ventas.
+
+    - El forecasting permite apoyar
+      decisiones relacionadas con
+      inventario y abastecimiento.
 
     """)
 
@@ -1223,29 +1468,13 @@ with tab7:
     estratégico para soporte en toma
     de decisiones empresariales.
 
+    El sistema desarrollado puede apoyar
+    procesos relacionados con:
+
+    - planificación operativa
+    - forecasting comercial
+    - control de inventario
+    - abastecimiento farmacéutico
+    - análisis financiero
+
     """)
-
-# =========================================================
-# FOOTER
-# =========================================================
-
-st.markdown("---")
-
-st.markdown("""
-
-<div style='
-text-align:center;
-padding:25px;
-font-size:18px;
-color:#CBD5E1;
-'>
-
-Proyecto Final Módulo Ciencia de Datos
-
-<br>
-
-Odalys Pozo Orbe
-
-</div>
-
-""", unsafe_allow_html=True)
